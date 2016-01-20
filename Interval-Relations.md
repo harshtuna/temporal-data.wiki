@@ -9,21 +9,21 @@ Assumptions about a and b where SQL:2008 equivalent is provided:
 * from-to interval is not empty, i.e. from < to - follows natural time flow and not empty
 
 # Allen's Relations
-|  | Allen |  | Krokhin et al. |  | Asplaugh | Signature | SQL:2011 | SQL:2008 | 
-|---|---|---|---|---|---|---|---|---|
-| ![before](https://github.com/harshtuna/temporal-data/blob/master/src/resources/images/interval-relations/A_p.png) | before | < | precedes | p | p | <<<< | PRECEDES | a.to < b.from | 
-| ![meets](https://github.com/harshtuna/temporal-data/blob/master/src/resources/images/interval-relations/A_m.png) | meets | m | meets | m | m | <=<< | IMMEDIATELY PRECEDES | a.to = b.from | 
-| ![overlaps](https://github.com/harshtuna/temporal-data/blob/master/src/resources/images/interval-relations/A_o.png) | overlaps | o | overlaps | o | o | <><< | OVERLAPS | a.from < b.from AND b.from < a.to AND a.to < b.to | 
-| ![finished-by](https://github.com/harshtuna/temporal-data/blob/master/src/resources/images/interval-relations/A_fi.png) | finished-by | fi | finished-by | f<sup>-1</sup> | F | <><= | CONTAINS | a.from < b.from AND a.to = b.to | 
-| ![contains](https://github.com/harshtuna/temporal-data/blob/master/src/resources/images/interval-relations/A_di.png) | contains | di | contains | d<sup>-1</sup> | D | <>>> | CONTAINS | a.from < b.from AND a.to > b.to | 
-| ![starts](https://github.com/harshtuna/temporal-data/blob/master/src/resources/images/interval-relations/A_s.png) | starts | s | starts | s | s | =><< | OVERLAPS | a.from = b.from AND a.to < b.to | 
-| ![equals](https://github.com/harshtuna/temporal-data/blob/master/src/resources/images/interval-relations/A_e.png) | equals | = | equals | ≡ | e | =><= | EQUALS | a.from = b.from AND a.to = b.to | 
-| ![started-by](https://github.com/harshtuna/temporal-data/blob/master/src/resources/images/interval-relations/A_si.png) | started-by | si | started-by | s<sup>-1</sup> | S | =<<> | CONTAINS | a.from = b.from AND a.to > b.to | 
-| ![during](https://github.com/harshtuna/temporal-data/blob/master/src/resources/images/interval-relations/A_d.png) | during | d | during | d | d | >><< | OVERLAPS | a.from > b.from AND a.to < b.to | 
-| ![finishes](https://github.com/harshtuna/temporal-data/blob/master/src/resources/images/interval-relations/A_f.png) | finishes | f | finishes | f | f | >><= | OVERLAPS | a.from > b.from AND a.to = b.to | 
-| ![overlapped-by](https://github.com/harshtuna/temporal-data/blob/master/src/resources/images/interval-relations/A_oi.png) | overlapped-by | oi | overlapped-by | o<sup>-1</sup> | O | >><> | OVERLAPS | b.from < a.from AND a.from < b.to AND b.to < a.to | 
-| ![met-by](https://github.com/harshtuna/temporal-data/blob/master/src/resources/images/interval-relations/A_mi.png) | met-by | mi | met-by | m<sup>-1</sup> | M | >>=> | IMMEDIATELY SUCCEEDS | a.from = b.to | 
-| ![after](https://github.com/harshtuna/temporal-data/blob/master/src/resources/images/interval-relations/A_pi.png) | after | > | preceded-by | p<sup>-1</sup> | P | >>>> | SUCCEEDS | a.from > b.to | 
+|  |  | Allen | Krokhin et al. | Asplaugh | Signature | SQL:2011 | SQL:2008 | 
+|---|---|---|---|---|---|---|---|
+| ![before](https://github.com/harshtuna/temporal-data/blob/master/src/resources/images/interval-relations/A_p.png) | before | < | p | p | <<<< | PRECEDES | a.to < b.from | 
+| ![meets](https://github.com/harshtuna/temporal-data/blob/master/src/resources/images/interval-relations/A_m.png) | meets | m | m | m | <=<< | IMMEDIATELY PRECEDES | a.to = b.from | 
+| ![overlaps](https://github.com/harshtuna/temporal-data/blob/master/src/resources/images/interval-relations/A_o.png) | overlaps | o | o | o | <><< | OVERLAPS | a.from < b.from AND b.from < a.to AND a.to < b.to | 
+| ![finished-by](https://github.com/harshtuna/temporal-data/blob/master/src/resources/images/interval-relations/A_fi.png) | finished-by | fi | f<sup>-1</sup> | F | <><= | CONTAINS | a.from < b.from AND a.to = b.to | 
+| ![contains](https://github.com/harshtuna/temporal-data/blob/master/src/resources/images/interval-relations/A_di.png) | contains | di | d<sup>-1</sup> | D | <>>> | CONTAINS | a.from < b.from AND a.to > b.to | 
+| ![starts](https://github.com/harshtuna/temporal-data/blob/master/src/resources/images/interval-relations/A_s.png) | starts | s | s | s | =><< | OVERLAPS | a.from = b.from AND a.to < b.to | 
+| ![equals](https://github.com/harshtuna/temporal-data/blob/master/src/resources/images/interval-relations/A_e.png) | equals | = | ≡ | e | =><= | EQUALS | a.from = b.from AND a.to = b.to | 
+| ![started-by](https://github.com/harshtuna/temporal-data/blob/master/src/resources/images/interval-relations/A_si.png) | started-by | si | s<sup>-1</sup> | S | =<<> | CONTAINS | a.from = b.from AND a.to > b.to | 
+| ![during](https://github.com/harshtuna/temporal-data/blob/master/src/resources/images/interval-relations/A_d.png) | during | d | d | d | >><< | OVERLAPS | a.from > b.from AND a.to < b.to | 
+| ![finishes](https://github.com/harshtuna/temporal-data/blob/master/src/resources/images/interval-relations/A_f.png) | finishes | f | f | f | >><= | OVERLAPS | a.from > b.from AND a.to = b.to | 
+| ![overlapped-by](https://github.com/harshtuna/temporal-data/blob/master/src/resources/images/interval-relations/A_oi.png) | overlapped-by | oi | o<sup>-1</sup> | O | >><> | OVERLAPS | b.from < a.from AND a.from < b.to AND b.to < a.to | 
+| ![met-by](https://github.com/harshtuna/temporal-data/blob/master/src/resources/images/interval-relations/A_mi.png) | met-by | mi | m<sup>-1</sup> | M | >>=> | IMMEDIATELY SUCCEEDS | a.from = b.to | 
+| ![after](https://github.com/harshtuna/temporal-data/blob/master/src/resources/images/interval-relations/A_pi.png) | after | > | p<sup>-1</sup> | P | >>>> | SUCCEEDS | a.from > b.to | 
 
 Signature = relation between endpoints a.from-b.from / a.to-b.from / a.from-b.to / a.to-b.to (Kovarik)
 
