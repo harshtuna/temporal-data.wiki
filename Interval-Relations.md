@@ -35,3 +35,13 @@ source:
 
 
 # SQL:2011 Relations
+| Predicate | Allens relation | Description | SQL:2008 | Set Properties | 
+| --- | --- | --- | --- | --- | 
+| CONTAINS | (fi, di, =, si) | first interval includes every point of the second | a.from <= b.from AND a.to >= b.to | reflexive, symmetric | 
+| OVERLAPS | (o, fi, di, s, =, si, d, f, oi) | at least one time point in common | a.to > b.from AND a.from < b.to | reflexive, antisymmetric | 
+| EQUALS | (=) | intervals equal | a.from = b.from AND a.to = b.to | reflexive, symmetric, transitive | 
+| PRECEDES | (<, m) | first interval is before the second | a.to <= b.from | irreflexive, asymmetric, transitive | 
+| SUCCEEDS | (>, mi) | first interval is after the second | a.from >= b.to | irreflexive, asymmetric, transitive | 
+| IMMEDIATELY PRECEDES | (m) | first interval is before and adjacent to the second | a.to = b.from | irreflexive, asymmetric | 
+| IMMEDIATELY SUCCEEDS | (mi) | first interval is after and adjacent to the second | a.from = b.to | irreflexive, asymmetric | 
+
